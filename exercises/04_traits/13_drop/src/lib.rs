@@ -2,6 +2,29 @@
 //  unless a certain operation has been performed on it.
 //  You can see the expected API in the tests below.
 
+pub struct DropBomb{
+    is_panic: bool,
+}
+
+impl DropBomb {
+    pub fn new() -> Self {
+        DropBomb {
+            is_panic: true
+        }
+    }
+    pub fn defuse(&mut self){
+        self.is_panic = false;
+    } 
+}
+
+impl Drop for DropBomb {
+    fn drop(&mut self){
+        if self.is_panic{
+            panic!("Boooomb!")
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
